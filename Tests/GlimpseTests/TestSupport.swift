@@ -148,6 +148,22 @@ final class StubURLProtocol: URLProtocol {
     }
 }
 
+// MARK: - Polling
+
+struct WaitTimeout: Error {}
+
+/// Polls until `condition` holds, for asserting on work that isn't directly awaitable.
+func waitUntil(
+    timeout: TimeInterval = 3,
+    _ condition: @Sendable () -> Bool
+) async throws {
+    let deadline = Date().addingTimeInterval(timeout)
+    while !condition() {
+        guard Date() < deadline else { throw WaitTimeout() }
+        try await Task.sleep(for: .milliseconds(10))
+    }
+}
+
 // MARK: - Pipeline factory
 
 enum TestPipeline {
