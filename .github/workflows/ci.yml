@@ -15,7 +15,7 @@ jobs:
     name: Test (macOS)
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build
         run: swift build
       - name: Test
@@ -33,7 +33,7 @@ jobs:
           - watchOS Simulator
           - visionOS Simulator
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build
         run: |
           xcodebuild build \
